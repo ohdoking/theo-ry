@@ -111,6 +111,19 @@ npm run dev
 6. **Deployment**: Skill becomes active and can handle future similar queries
 7. **Confetti celebration** 🎉
 
+### Specialist Payout Flow
+
+1. **Job completion**: Specialist completes the job and it's marked as COMPLETED
+2. **Manual payout trigger**: Call `POST /api/v1/jobs/{job_id}/payout` to initiate payout
+3. **Stripe Connect payout**: System transfers 90% of payment to specialist's connected Stripe account
+4. **Payout tracking**: Job record updated with payout_id, payout_status, and payout_amount_eur
+5. **Platform fee**: 10% retained as platform fee
+
+**Prerequisites for payouts:**
+- Specialist must have a Stripe Connect account linked
+- Use `POST /api/v1/specialists/{specialist_id}/connect-account` to link account
+- Set `STRIPE_CONNECT_SECRET_KEY` in environment variables
+
 ### Database Schema
 
 - **skills**: Active and pending AI response skills
